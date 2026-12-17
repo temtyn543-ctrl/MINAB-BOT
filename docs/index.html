@@ -3,107 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="MINAB BOT — هوش مصنوعی پیشرفته و آفلاین. پیش‌نمایش پروژهٔ متن‌باز اندروید.">
-  <title>MINAB BOT — هوش مصنوعی پیشرفته و آفلاین</title>
+  <meta name="theme-color" content="#090c12">
+  <meta name="description" content="MINAB BOT — فضای کار هوش مصنوعی؛ گفت‌وگوی مدل با کلید کاربر، ابزارهای متنی محلی و تاریخچهٔ خصوصی در مرورگر.">
+  <title>MINAB BOT — فضای کار هوش مصنوعی</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-fa="رفتن به محتوای اصلی" data-en="Skip to content">رفتن به محتوای اصلی</a>
-  <header class="site-header">
-    <a class="brand" href="#overview" aria-label="MINAB BOT">
-      <span class="brand-mark" aria-hidden="true">M</span>
-      <span class="brand-name">MINAB<span> BOT</span></span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#overview" data-fa="معرفی" data-en="Overview">معرفی</a>
-      <a href="#features" data-fa="قابلیت‌ها" data-en="Features">قابلیت‌ها</a>
-      <a href="#architecture" data-fa="معماری" data-en="Architecture">معماری</a>
-    </nav>
-    <div class="header-actions">
-      <button class="language-toggle" id="language-toggle" type="button" data-fa="English" data-en="فارسی" aria-label="Switch language">English</button>
-      <a class="github-link" href="https://github.com/temtyn543-ctrl/MINAB-BOT" target="_blank" rel="noreferrer">
-        <span data-fa="مخزن گیت‌هاب" data-en="GitHub repository">مخزن گیت‌هاب</span>
-        <span aria-hidden="true">↗</span>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="MINAB BOT">
+        <span class="brand-icon" aria-hidden="true">M</span>
+        <span class="brand-wordmark">MINAB<span>BOT</span><small>AI WORKSPACE</small></span>
       </a>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero page-width" id="overview">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse-dot"></span><span data-fa="پروژهٔ متن‌باز · در حال توسعه" data-en="Open source · In development">پروژهٔ متن‌باز · در حال توسعه</span></p>
-        <h1 data-fa="هوش مصنوعی،<br>در <span>دستگاه خودت</span>." data-en="AI, running<br>on <span>your device</span>.">هوش مصنوعی،<br>در <span>دستگاه خودت</span>.</h1>
-        <p class="hero-description" data-fa="MINAB BOT یک پروژهٔ اندرویدی برای ساخت ابزارهای هوش مصنوعی محلی و آفلاین است. این صفحه معرفی پروژه است؛ قابلیت‌های هوش مصنوعی هنوز پیاده‌سازی نشده‌اند." data-en="MINAB BOT is an Android project for building local, offline AI tools. This is a project preview; AI features have not been implemented yet.">MINAB BOT یک پروژهٔ اندرویدی برای ساخت ابزارهای هوش مصنوعی محلی و آفلاین است. این صفحه معرفی پروژه است؛ قابلیت‌های هوش مصنوعی هنوز پیاده‌سازی نشده‌اند.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#features"><span data-fa="دیدن وضعیت قابلیت‌ها" data-en="Explore feature status">دیدن وضعیت قابلیت‌ها</span><span aria-hidden="true">↓</span></a>
-          <a class="button button-quiet" href="https://github.com/temtyn543-ctrl/MINAB-BOT" target="_blank" rel="noreferrer"><span data-fa="مشاهدهٔ سورس" data-en="View source">مشاهدهٔ سورس</span><span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="hero-note" data-fa="بدون حساب کاربری · بدون API ابری · مدل‌ها هنوز ارائه نشده‌اند" data-en="No account · No cloud API · Models are not available yet">بدون حساب کاربری · بدون API ابری · مدل‌ها هنوز ارائه نشده‌اند</p>
+      <button class="new-chat-button" id="new-chat" type="button"><span aria-hidden="true">＋</span><span data-i18n="newChat">گفت‌وگوی جدید</span><kbd>Ctrl K</kbd></button>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="chat-search" type="search" data-i18n-placeholder="searchChats" placeholder="جست‌وجوی گفتگوها">
+        <kbd>/</kbd>
+      </label>
+      <nav class="side-nav" aria-label="ناوبری اصلی">
+        <button class="nav-item active" type="button" data-view="chat"><span class="nav-icon">◈</span><span data-i18n="navAssistant">دستیار هوشمند</span></button>
+        <button class="nav-item" type="button" data-view="tools"><span class="nav-icon">⌘</span><span data-i18n="navTools">ابزارهای محلی</span><span class="nav-tag">۳</span></button>
+        <button class="nav-item" type="button" data-view="history"><span class="nav-icon">◷</span><span data-i18n="navHistory">تاریخچه</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="history-heading"><span data-i18n="recentChats">گفتگوهای اخیر</span><button type="button" id="export-all" title="خروجی گفتگوها" aria-label="خروجی گفتگوها">↥</button></div>
+      <div class="conversation-list" id="conversation-list"></div>
+      <div class="sidebar-bottom">
+        <div class="privacy-mini"><span class="privacy-indicator"></span><span data-i18n="localStorageLabel">ذخیره‌سازی محلی مرورگر</span></div>
+        <button class="profile-button" id="open-settings" type="button">
+          <span class="avatar">م</span>
+          <span class="profile-copy"><strong>MINAB BOT</strong><small data-i18n="settingsLabel">تنظیمات اتصال و حریم خصوصی</small></span>
+          <span class="profile-more">•••</span>
+        </button>
       </div>
-      <div class="hero-visual" aria-label="MINAB BOT development status">
-        <div class="orb orb-one"></div>
-        <div class="orb orb-two"></div>
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="status-card">
-          <div class="status-card-top">
-            <span class="mini-mark">M</span>
-            <span class="status-pill"><span class="status-dot"></span><span data-fa="نسخهٔ توسعه" data-en="Development build">نسخهٔ توسعه</span></span>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="بازکردن منو">☰</button>
+        <div class="topbar-context"><span class="context-dot"></span><span id="current-section" data-i18n="navAssistant">دستیار هوشمند</span></div>
+        <div class="topbar-actions">
+          <span class="connection-badge" id="connection-badge"><span class="connection-dot"></span><span data-i18n="needsSetup">نیازمند تنظیم اتصال</span></span>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
+          <button class="icon-button language-button" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
+          <button class="settings-top-button" id="open-settings-top" type="button"><span>⚙</span><span data-i18n="settingsLabelShort">تنظیمات</span></button>
+        </div>
+      </header>
+
+      <section class="view-panel chat-view" id="chat-view">
+        <div class="chat-scroll-area" id="chat-scroll-area">
+          <div class="welcome-state" id="welcome-state">
+            <div class="welcome-symbol"><span>✳</span><i></i><b></b></div>
+            <span class="welcome-eyebrow"><span class="live-pulse"></span><span data-i18n="workspaceReady">فضای کاری آماده است</span></span>
+            <h1 data-i18n="welcomeTitle">امروز چه چیزی<br><em>بسازیم؟</em></h1>
+            <p class="welcome-description" data-i18n="welcomeDescription">پرسش بپرس، ایده‌ها را گسترش بده یا با ابزارهای محلی متن و داده‌هایت را مرتب کن.</p>
+            <div class="prompt-grid">
+              <button type="button" class="prompt-card" data-prompt-fa="لطفاً این موضوع را روشن و مرحله‌به‌مرحله توضیح بده:" data-prompt-en="Explain this topic clearly, step by step:"><span class="prompt-icon prompt-blue">✧</span><span><strong data-i18n="promptExplainTitle">یک موضوع را یاد بگیر</strong><small data-i18n="promptExplainBody">مفهوم‌های پیچیده، ساده و شفاف</small></span><b>↗</b></button>
+              <button type="button" class="prompt-card" data-prompt-fa="این متن را خلاصه کن و نکته‌های اصلی را فهرست کن:" data-prompt-en="Summarize this text and list its key points:"><span class="prompt-icon prompt-violet">≋</span><span><strong data-i18n="promptSummaryTitle">خلاصه‌سازی</strong><small data-i18n="promptSummaryBody">رسیدن سریع به نکته‌های اصلی</small></span><b>↗</b></button>
+              <button type="button" class="prompt-card" data-prompt-fa="این متن را به فارسی روان ترجمه کن و اصطلاح‌های تخصصی را حفظ کن:" data-prompt-en="Translate this text into fluent English while preserving technical terms:"><span class="prompt-icon prompt-green">文</span><span><strong data-i18n="promptTranslateTitle">ترجمهٔ روان</strong><small data-i18n="promptTranslateBody">فارسی و انگلیسی، با حفظ لحن</small></span><b>↗</b></button>
+              <button type="button" class="prompt-card" data-prompt-fa="به‌عنوان یک برنامه‌نویس باتجربه کمکم کن. مسئله را تحلیل کن و پاسخ را همراه با کد و توضیح ارائه بده:" data-prompt-en="Act as an experienced software developer. Analyze the problem and provide a solution with code and explanation:"><span class="prompt-icon prompt-orange">&lt;/&gt;</span><span><strong data-i18n="promptCodeTitle">همراه برنامه‌نویسی</strong><small data-i18n="promptCodeBody">تحلیل، راه‌حل و بازبینی کد</small></span><b>↗</b></button>
+            </div>
+            <div class="welcome-note"><span>ⓘ</span><span data-i18n="setupNotice">برای پاسخ هوش مصنوعی، اتصال API را در تنظیمات وارد کن. ابزارهای محلی بدون API کار می‌کنند.</span><button type="button" id="welcome-settings" data-i18n="configureNow">تنظیم اتصال</button></div>
           </div>
-          <p class="card-kicker" data-fa="وضعیت فعلی" data-en="CURRENT STATUS">وضعیت فعلی</p>
-          <h2 data-fa="زیرساخت اولیه" data-en="Project foundation">زیرساخت اولیه</h2>
-          <div class="status-row"><span data-fa="موتور هوش مصنوعی" data-en="AI engine">موتور هوش مصنوعی</span><strong data-fa="نصب نشده" data-en="Not installed">نصب نشده</strong></div>
-          <div class="status-row"><span data-fa="مدل محلی" data-en="Local model">مدل محلی</span><strong data-fa="انتخاب نشده" data-en="Not selected">انتخاب نشده</strong></div>
-          <div class="status-meter"><span></span></div>
-          <p class="card-footnote" data-fa="هیچ پردازش یا دانلودی در این صفحه انجام نمی‌شود." data-en="This page does not run inference or download models.">هیچ پردازش یا دانلودی در این صفحه انجام نمی‌شود.</p>
+          <div class="message-list" id="message-list" aria-live="polite"></div>
         </div>
-        <span class="visual-caption">LOCAL-FIRST <span>·</span> ANDROID</span>
-      </div>
-    </section>
 
-    <section class="principles page-width" aria-label="Project principles">
-      <article><span class="principle-number">01</span><h2 data-fa="محلی از ابتدا" data-en="Local by design">محلی از ابتدا</h2><p data-fa="هدف پروژه اجرای پردازش روی دستگاه است؛ نه ارسال فایل و مکالمه به سرور." data-en="The project aims to process on-device, not send files or chats to a server.">هدف پروژه اجرای پردازش روی دستگاه است؛ نه ارسال فایل و مکالمه به سرور.</p></article>
-      <article><span class="principle-number">02</span><h2 data-fa="وضعیت شفاف" data-en="Honest status">وضعیت شفاف</h2><p data-fa="قابلیت‌های آماده‌نشده روشن و مشخص با برچسب «به‌زودی» نمایش داده می‌شوند." data-en="Unimplemented features are clearly marked as coming soon.">قابلیت‌های آماده‌نشده روشن و مشخص با برچسب «به‌زودی» نمایش داده می‌شوند.</p></article>
-      <article><span class="principle-number">03</span><h2 data-fa="متن‌باز" data-en="Open source">متن‌باز</h2><p data-fa="کد و مستندات پروژه را در مخزن گیت‌هاب ببین و دنبال کن." data-en="Browse and follow the source and documentation on GitHub.">کد و مستندات پروژه را در مخزن گیت‌هاب ببین و دنبال کن.</p></article>
-    </section>
+        <div class="composer-wrap">
+          <div class="attachment-preview" id="attachment-preview" hidden></div>
+          <div class="composer-box">
+            <textarea id="message-input" rows="1" maxlength="16000" data-i18n-placeholder="composerPlaceholder" placeholder="پیامت را بنویس؛ با AI یا ابزارهای محلی ادامه بده..."></textarea>
+            <div class="composer-toolbar">
+              <div class="composer-left">
+                <button class="composer-tool" id="attach-button" type="button" title="افزودن فایل متنی"><span>＋</span><span data-i18n="attachFile">افزودن فایل</span></button>
+                <input type="file" id="file-input" accept=".txt,.md,.csv,.json,.log" hidden>
+                <button class="composer-tool voice-button" id="voice-button" type="button" title="ورودی صوتی"><span>⌁</span><span data-i18n="voiceInput">گفتار</span></button>
+              </div>
+              <div class="composer-right"><span class="char-count" id="char-count">0 / 16000</span><button class="send-button" id="send-button" type="button" aria-label="ارسال پیام"><span data-i18n="send">ارسال</span><b>↑</b></button></div>
+            </div>
+          </div>
+          <p class="composer-disclaimer"><span data-i18n="composerDisclaimer">پیام فقط پس از تنظیم و تأیید شما به سرویس انتخاب‌شده ارسال می‌شود.</span><kbd>Ctrl ↵</kbd></p>
+        </div>
+      </section>
 
-    <section class="features-section page-width" id="features">
-      <div class="section-heading">
-        <div><p class="eyebrow"><span data-fa="نقشهٔ راه" data-en="ROADMAP">نقشهٔ راه</span></p><h2 data-fa="یک پلتفرم، چند آزمایشگاه." data-en="One platform. Many labs.">یک پلتفرم، چند آزمایشگاه.</h2></div>
-        <p data-fa="این‌ها چشم‌انداز قابلیت‌ها هستند، نه قابلیت‌های فعال نسخهٔ فعلی." data-en="These are planned features, not active capabilities in the current build.">این‌ها چشم‌انداز قابلیت‌ها هستند، نه قابلیت‌های فعال نسخهٔ فعلی.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card"><span class="feature-index">01</span><div class="feature-icon">AI</div><h3>MINAB AI</h3><p data-fa="دستیار متنی محلی برای گفتگو و تولید محتوا." data-en="An on-device text assistant for conversations and writing.">دستیار متنی محلی برای گفتگو و تولید محتوا.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
-        <article class="feature-card"><span class="feature-index">02</span><div class="feature-icon">FILE</div><h3>MINAB FILE</h3><p data-fa="تحلیل اسناد و داده‌ها، با پردازش محلی." data-en="Document and data analysis with local processing.">تحلیل اسناد و داده‌ها، با پردازش محلی.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
-        <article class="feature-card"><span class="feature-index">03</span><div class="feature-icon">VIS</div><h3>MINAB VISION</h3><p data-fa="ابزارهای تحلیل و تولید تصویر روی دستگاه." data-en="On-device image analysis and generation tools.">ابزارهای تحلیل و تولید تصویر روی دستگاه.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
-        <article class="feature-card"><span class="feature-index">04</span><div class="feature-icon">LAB</div><h3>MINAB MILITARY</h3><p data-fa="پژوهش تاریخی و فناوری دفاعی در سطح کلان." data-en="Historical and high-level defense technology research.">پژوهش تاریخی و فناوری دفاعی در سطح کلان.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
-        <article class="feature-card"><span class="feature-index">05</span><div class="feature-icon">CHAT</div><h3>MINAB RANDOM</h3><p data-fa="شخصیت‌های هوش مصنوعی و گفتگوی محلی." data-en="AI characters and nearby peer-to-peer chat.">شخصیت‌های هوش مصنوعی و گفتگوی محلی.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
-        <article class="feature-card"><span class="feature-index">06</span><div class="feature-icon">MOTION</div><h3>MINAB MOTION</h3><p data-fa="ابزارهای تدوین ویدئو روی دستگاه." data-en="On-device video editing tools.">ابزارهای تدوین ویدئو روی دستگاه.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
-      </div>
-    </section>
+      <section class="view-panel utility-view" id="tools-view" hidden>
+        <div class="page-heading"><span class="heading-kicker" data-i18n="localSuite">بدون API · روی همین دستگاه</span><h1 data-i18n="toolsTitle">جعبه‌ابزار محلی</h1><p data-i18n="toolsIntro">این ابزارها در مرورگر اجرا می‌شوند؛ چیزی به سرور ارسال نمی‌شود.</p></div>
+        <div class="utility-grid">
+          <article class="utility-card utility-wide"><div class="utility-title"><span class="utility-icon violet">{"}"}</span><div><h2 data-i18n="jsonToolTitle">مرتب‌ساز JSON</h2><p data-i18n="jsonToolDescription">اعتبارسنجی، مرتب‌سازی و کوچک‌سازی JSON</p></div></div><textarea class="utility-input" id="json-input" spellcheck="false" placeholder='{"name":"MINAB","offline":true}'></textarea><div class="utility-actions"><button class="small-button" id="format-json" type="button" data-i18n="formatJson">مرتب‌سازی JSON</button><button class="small-button secondary" id="minify-json" type="button" data-i18n="minifyJson">کوچک‌سازی</button><button class="small-button secondary" id="copy-json" type="button" data-i18n="copyResult">کپی خروجی</button></div><pre class="utility-output" id="json-output" aria-live="polite"></pre></article>
+          <article class="utility-card"><div class="utility-title"><span class="utility-icon blue">Aa</span><div><h2 data-i18n="textToolTitle">شمارش متن</h2><p data-i18n="textToolDescription">تعداد واژه، نویسه و خط</p></div></div><textarea class="utility-input text-count-input" id="text-count-input" data-i18n-placeholder="textToolPlaceholder" placeholder="متن را اینجا وارد کن..."></textarea><div class="metrics-row"><div><strong id="word-count">۰</strong><span data-i18n="words">واژه</span></div><div><strong id="letter-count">۰</strong><span data-i18n="characters">نویسه</span></div><div><strong id="line-count">۰</strong><span data-i18n="lines">خط</span></div></div></article>
+          <article class="utility-card"><div class="utility-title"><span class="utility-icon green">▤</span><div><h2 data-i18n="csvToolTitle">بررسی CSV</h2><p data-i18n="csvToolDescription">شمارش سطر و ستون فایل جدولی</p></div></div><textarea class="utility-input csv-input" id="csv-input" data-i18n-placeholder="csvToolPlaceholder" placeholder="نام,شهر&#10;علی,تهران"></textarea><div class="utility-actions"><button class="small-button" id="analyze-csv" type="button" data-i18n="analyzeCsv">تحلیل جدول</button></div><div class="csv-result" id="csv-result" aria-live="polite"></div></article>
+          <article class="utility-card"><div class="utility-title"><span class="utility-icon orange">⇄</span><div><h2 data-i18n="textCleanupTitle">پاک‌سازی متن</h2><p data-i18n="textCleanupDescription">فاصله‌های اضافی و سطرهای خالی را حذف کن</p></div></div><textarea class="utility-input text-clean-input" id="text-clean-input" data-i18n-placeholder="textToolPlaceholder" placeholder="متن را اینجا وارد کن..."></textarea><div class="utility-actions"><button class="small-button" id="clean-text" type="button" data-i18n="cleanText">پاک‌سازی</button><button class="small-button secondary" id="copy-clean" type="button" data-i18n="copyResult">کپی خروجی</button></div></article>
+        </div>
+      </section>
 
-    <section class="architecture page-width" id="architecture">
-      <div class="architecture-copy">
-        <p class="eyebrow"><span data-fa="فناوری" data-en="TECHNOLOGY">فناوری</span></p>
-        <h2 data-fa="ساخته‌شده برای اندروید. آمادهٔ توسعه." data-en="Native Android. Built to evolve.">ساخته‌شده برای اندروید. آمادهٔ توسعه.</h2>
-        <p data-fa="اپلیکیشن اصلی با Kotlin و Jetpack Compose ساخته می‌شود. این وب‌سایت فقط صفحهٔ معرفی است و جای اپلیکیشن را نمی‌گیرد." data-en="The main app is built with Kotlin and Jetpack Compose. This website is a project page, not a replacement for the app.">اپلیکیشن اصلی با Kotlin و Jetpack Compose ساخته می‌شود. این وب‌سایت فقط صفحهٔ معرفی است و جای اپلیکیشن را نمی‌گیرد.</p>
-        <div class="tech-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Android 8+</span><span>GGUF · planned</span><span>llama.cpp · planned</span></div>
-      </div>
-      <aside class="privacy-card">
-        <span class="privacy-symbol" aria-hidden="true">⌁</span>
-        <h3 data-fa="حریم خصوصی، پیش‌فرض" data-en="Privacy first">حریم خصوصی، پیش‌فرض</h3>
-        <p data-fa="این پیش‌نمایش وب به سرویس بیرونی وصل نیست. قابلیت‌های برنامهٔ اندروید نیز تا زمان پیاده‌سازی و آزمون فعال معرفی نمی‌شوند." data-en="This web preview does not connect to external services. Android capabilities will not be presented as active until implemented and tested.">این پیش‌نمایش وب به سرویس بیرونی وصل نیست. قابلیت‌های برنامهٔ اندروید نیز تا زمان پیاده‌سازی و آزمون فعال معرفی نمی‌شوند.</p>
-        <a href="https://github.com/temtyn543-ctrl/MINAB-BOT" target="_blank" rel="noreferrer"><span data-fa="مطالعهٔ معماری پروژه" data-en="Read the project architecture">مطالعهٔ معماری پروژه</span><span aria-hidden="true">↗</span></a>
-      </aside>
-    </section>
-  </main>
+      <section class="view-panel utility-view history-view" id="history-view" hidden>
+        <div class="page-heading history-heading-row"><div><span class="heading-kicker" data-i18n="privateArchive">خصوصی · ذخیره‌شده در این مرورگر</span><h1 data-i18n="historyTitle">تاریخچهٔ گفتگوها</h1><p data-i18n="historyIntro">گفتگوها روی همین دستگاه می‌مانند. پاک‌کردن داده‌های مرورگر آن‌ها را حذف می‌کند.</p></div><button class="small-button secondary" id="clear-history" type="button" data-i18n="clearAllHistory">پاک‌کردن همهٔ تاریخچه</button></div>
+        <div class="history-page-list" id="history-page-list"></div>
+        <div class="history-empty" id="history-empty" hidden><span>◷</span><p data-i18n="historyEmpty">هنوز گفتگویی ذخیره نشده است.</p><button class="small-button" id="history-new-chat" type="button" data-i18n="newChat">گفت‌وگوی جدید</button></div>
+      </section>
 
-  <footer class="site-footer page-width">
-    <a class="brand" href="#overview" aria-label="MINAB BOT"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">MINAB<span> BOT</span></span></a>
-    <p data-fa="ساخته شده توسط کامیونیتی برنامه‌نویسی شهید مصطفی علیخانی" data-en="Built by the Shahid Mostafa Alikhani Programming Community">ساخته شده توسط کامیونیتی برنامه‌نویسی شهید مصطفی علیخانی</p>
-    <span>© MINAB BOT</span>
-  </footer>
+      <footer class="app-footer"><span>MINAB BOT <i>•</i> <span data-i18n="buildLabel">نسخهٔ آزمایشی وب</span></span><span data-i18n="footerNotice">بدون حساب کاربری · API با کلید شخصی</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-heading"><div><span class="heading-kicker" data-i18n="connectionPrivacy">اتصال و حریم خصوصی</span><h2 id="settings-title" data-i18n="settingsTitle">تنظیمات مدل</h2></div><button class="icon-button modal-close" type="button" id="close-settings" aria-label="بستن">×</button></div>
+      <div class="modal-scroll">
+        <div class="settings-alert"><span>!</span><p data-i18n="apiKeyWarning">این سایت عمومی است. کلید خودت را در کد یا گیت‌هاب نگذار. کلید واردشده فقط تا بسته‌شدن این زبانه در حافظهٔ نشست نگهداری می‌شود و مستقیم به سرویس مدل فرستاده می‌شود.</p></div>
+        <label class="field-label" for="api-endpoint" data-i18n="endpointLabel">نشانی API سازگار با OpenAI</label>
+        <input class="settings-input" id="api-endpoint" type="url" autocomplete="url" value="https://gen.pollinations.ai/v1/chat/completions" dir="ltr">
+        <div class="model-field-heading"><label class="field-label" for="api-model" data-i18n="modelLabel">شناسهٔ مدل</label><button class="small-button secondary" id="load-models" type="button" data-i18n="loadModels">دریافت فهرست مدل‌ها</button></div>
+        <input class="settings-input" id="api-model" type="text" autocomplete="off" placeholder="مثلاً openai/gpt-5-nano" dir="ltr" list="available-models">
+        <datalist id="available-models"></datalist>
+        <label class="field-label" for="api-key" data-i18n="apiKeyLabel">کلید API شخصی</label>
+        <div class="key-field"><input class="settings-input" id="api-key" type="password" autocomplete="new-password" placeholder="sk-… / sk_…" dir="ltr"><button type="button" id="toggle-key" data-i18n="showKey">نمایش</button></div>
+        <p class="field-help" data-i18n="apiCostWarning">سرویس Pollinations جدید نیازمند کلید است و ممکن است براساس مدل/حساب هزینه داشته باشد؛ «رایگان و نامحدود» تضمین نمی‌شود. قیمت و شرایط را در سرویس انتخابی بررسی کن.</p>
+        <label class="field-label" for="system-prompt" data-i18n="systemPromptLabel">دستورالعمل دلخواه برای دستیار</label>
+        <textarea class="settings-input system-prompt-input" id="system-prompt" data-i18n-placeholder="systemPromptPlaceholder" placeholder="مثلاً: با فارسی روان و پاسخ‌های کوتاه جواب بده."></textarea>
+        <div class="range-row"><label class="field-label" for="temperature" data-i18n="creativityLabel">میزان خلاقیت</label><span id="temperature-value">0.7</span></div>
+        <input class="range-input" id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.7">
+        <label class="consent-row"><input id="privacy-consent" type="checkbox"><span data-i18n="externalConsent">می‌دانم که متن گفتگو و محتوای فایل پیوست‌شده برای تولید پاسخ به API خارجی ارسال می‌شود.</span></label>
+      </div>
+      <div class="modal-actions"><button class="small-button secondary" id="clear-settings" type="button" data-i18n="clearConnection">پاک‌کردن اتصال</button><button class="small-button primary" id="save-settings" type="button" data-i18n="saveSettings">ذخیرهٔ تنظیمات</button></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
