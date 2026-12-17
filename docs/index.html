@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090c12">
-  <meta name="description" content="MINAB BOT — فضای کار هوش مصنوعی؛ گفت‌وگوی مدل با کلید کاربر، ابزارهای متنی محلی و تاریخچهٔ خصوصی در مرورگر.">
+  <meta name="description" content="MINAB BOT — فضای کار هوش مصنوعی با چند رنگ‌بندی، فونت و سبک پاسخ، ابزارهای محلی و گفت‌وگوی آنلاین.">
   <title>MINAB BOT — فضای کار هوش مصنوعی</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,7 +48,7 @@
         <div class="topbar-context"><span class="context-dot"></span><span id="current-section" data-i18n="navAssistant">دستیار هوشمند</span></div>
         <div class="topbar-actions">
           <span class="connection-badge" id="connection-badge"><span class="connection-dot"></span><span data-i18n="needsSetup">آماده پس از تأیید</span></span>
-          <button class="icon-button" id="theme-toggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="تغییر رنگ‌بندی" title="رفتن به رنگ‌بندی بعدی">◐</button>
           <button class="icon-button language-button" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
           <button class="settings-top-button" id="open-settings-top" type="button"><span>⚙</span><span data-i18n="settingsLabelShort">تنظیمات</span></button>
         </div>
@@ -78,6 +78,7 @@
             <textarea id="message-input" rows="1" maxlength="16000" data-i18n-placeholder="composerPlaceholder" placeholder="پیامت را بنویس؛ با AI یا ابزارهای محلی ادامه بده..."></textarea>
             <div class="composer-toolbar">
               <div class="composer-left">
+                <label class="mode-picker"><span data-i18n="responseModeLabel">سبک پاسخ</span><select id="response-mode" aria-label="سبک پاسخ"><option value="balanced" data-i18n="modeBalanced">متعادل</option><option value="quick" data-i18n="modeQuick">کوتاه و سریع</option><option value="detailed" data-i18n="modeDetailed">با جزئیات</option><option value="tutor" data-i18n="modeTutor">آموزشی</option><option value="creative" data-i18n="modeCreative">خلاقانه</option></select></label>
                 <button class="composer-tool" id="attach-button" type="button" title="افزودن فایل متنی"><span>＋</span><span data-i18n="attachFile">افزودن فایل</span></button>
                 <input type="file" id="file-input" accept=".txt,.md,.csv,.json,.log" hidden>
                 <button class="composer-tool voice-button" id="voice-button" type="button" title="ورودی صوتی"><span>⌁</span><span data-i18n="voiceInput">گفتار</span></button>
@@ -113,15 +114,22 @@
     <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <div class="modal-heading"><div><span class="heading-kicker" data-i18n="connectionPrivacy">اتصال و حریم خصوصی</span><h2 id="settings-title" data-i18n="settingsTitle">تنظیمات مدل</h2></div><button class="icon-button modal-close" type="button" id="close-settings" aria-label="بستن">×</button></div>
       <div class="modal-scroll">
-        <div class="settings-alert"><span>!</span><p data-i18n="apiKeyWarning">برای شروع، مدل عمومی LLM7 بدون کلید استفاده می‌شود. کلید اختیاریِ خودت را هرگز در کد یا گیت‌هاب نگذار؛ اگر وارد کنی فقط تا بسته‌شدن زبانه در نشست مرورگر می‌ماند و مستقیم به ارائه‌دهنده فرستاده می‌شود.</p></div>
+        <h3 class="settings-section-title" data-i18n="appearanceTitle">ظاهر و تجربه</h3>
+        <div class="appearance-grid">
+          <label><span class="field-label" data-i18n="themeLabel">رنگ‌بندی</span><select class="settings-input" id="theme-select"><option value="blue" data-i18n="themeBlue">آبی اقیانوسی</option><option value="purple" data-i18n="themePurple">بنفش</option><option value="emerald" data-i18n="themeEmerald">زمردی</option><option value="rose" data-i18n="themeRose">رز</option><option value="sunset" data-i18n="themeSunset">غروب</option><option value="mono" data-i18n="themeMono">تک‌رنگ</option><option value="light" data-i18n="themeLight">روشن</option></select></label>
+          <label><span class="field-label" data-i18n="fontLabel">فونت</span><select class="settings-input" id="font-select"><option value="vazir" data-i18n="fontVazir">وزیرمتن</option><option value="system" data-i18n="fontSystem">سیستم</option><option value="tahoma" data-i18n="fontTahoma">Tahoma</option><option value="serif" data-i18n="fontSerif">سریف</option></select></label>
+        </div>
+        <label class="motion-option"><input id="motion-toggle" type="checkbox" checked><span data-i18n="motionLabel">انیمیشن‌های نرم</span></label>
+        <div class="settings-divider"></div>
+        <div class="settings-alert"><span>!</span><p data-i18n="apiKeyWarning">اتصال پیش‌فرض Pollinations بدون کلید کار می‌کند؛ سرویس عمومی ممکن است محدود یا قطع باشد. کلید اختیاری خودت را در کد یا گیت‌هاب نگذار.</p></div>
         <label class="field-label" for="api-endpoint" data-i18n="endpointLabel">نشانی API سازگار با OpenAI</label>
-        <input class="settings-input" id="api-endpoint" type="url" autocomplete="url" value="https://api.llm7.io/v1/chat/completions" dir="ltr">
+        <input class="settings-input" id="api-endpoint" type="url" autocomplete="url" value="https://text.pollinations.ai/openai" dir="ltr">
         <div class="model-field-heading"><label class="field-label" for="api-model" data-i18n="modelLabel">شناسهٔ مدل</label><button class="small-button secondary" id="load-models" type="button" data-i18n="loadModels">دریافت فهرست مدل‌ها</button></div>
-        <input class="settings-input" id="api-model" type="text" autocomplete="off" value="gpt-oss:20b" placeholder="مثلاً gpt-oss:20b" dir="ltr" list="available-models">
+        <input class="settings-input" id="api-model" type="text" autocomplete="off" value="openai-fast" placeholder="openai-fast" dir="ltr" list="available-models">
         <datalist id="available-models"></datalist>
         <label class="field-label" for="api-key" data-i18n="apiKeyLabel">کلید API (برای مدل عمومی لازم نیست)</label>
         <div class="key-field"><input class="settings-input" id="api-key" type="password" autocomplete="new-password" placeholder="اختیاری · کلید شخصی خودت" dir="ltr"><button type="button" id="toggle-key" data-i18n="showKey">نمایش</button></div>
-        <p class="field-help" data-i18n="apiCostWarning">اتصال عمومی LLM7 فعلاً بدون کلید پاسخ می‌دهد، اما دسترسی رایگان، سهمیه و پایداری آن تضمین رسمی ندارد و ممکن است محدود یا قطع شود. پیام‌ها به سرویس بیرونی می‌روند؛ اطلاعات حساس نفرست. کلید سایر ارائه‌دهندگان ممکن است هزینه داشته باشد.</p>
+        <p class="field-help" data-i18n="apiCostWarning">Pollinations و مسیر جایگزین OVH بدون کلید درخواست می‌گیرند؛ ممکن است محدود یا قطع باشند و سهمیه/پایداری تضمین نیست. اطلاعات حساس نفرست.</p>
         <label class="field-label" for="system-prompt" data-i18n="systemPromptLabel">دستورالعمل دلخواه برای دستیار</label>
         <textarea class="settings-input system-prompt-input" id="system-prompt" data-i18n-placeholder="systemPromptPlaceholder" placeholder="مثلاً: با فارسی روان و پاسخ‌های کوتاه جواب بده."></textarea>
         <div class="range-row"><label class="field-label" for="temperature" data-i18n="creativityLabel">میزان خلاقیت</label><span id="temperature-value">0.7</span></div>

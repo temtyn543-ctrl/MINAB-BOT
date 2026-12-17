@@ -30,7 +30,7 @@ const translations = {
     promptTranslateBody: "فارسی و انگلیسی، با حفظ لحن",
     promptCodeTitle: "همراه برنامه‌نویسی",
     promptCodeBody: "تحلیل، راه‌حل و بازبینی کد",
-    setupNotice: "اتصال پیش‌فرض به endpoint عمومی LLM7 است و کلید نمی‌خواهد؛ ممکن است سرویس پاسخ‌گو نباشد. پیش از ارسال اول، رضایت می‌گیریم.",
+    setupNotice: "اتصال پیش‌فرض بدون کلید است؛ اگر سرویس عمومی پاسخ‌گو نبود، از تنظیمات می‌توان endpoint دیگری گذاشت. ارسال پس از تأیید شما انجام می‌شود.",
     configureNow: "تنظیمات پیشرفته",
     composerPlaceholder: "پیامت را بنویس؛ با AI یا ابزارهای محلی ادامه بده...",
     attachFile: "افزودن فایل",
@@ -66,16 +66,38 @@ const translations = {
     footerNotice: "بدون حساب MINAB · مدل عمومی بدون کلید",
     connectionPrivacy: "اتصال و حریم خصوصی",
     settingsTitle: "تنظیمات مدل",
-    apiKeyWarning: "اتصال پیش‌فرض به endpoint عمومی LLM7 است و درخواست را بدون کلید می‌فرستد؛ دسترسی ممکن است محدود یا قطع باشد. کلید اختیاریِ خودت را در کد یا گیت‌هاب نگذار؛ اگر وارد کنی فقط در نشست مرورگر می‌ماند و مستقیم به ارائه‌دهنده فرستاده می‌شود.",
+    appearanceTitle: "ظاهر و تجربه",
+    themeLabel: "رنگ‌بندی",
+    fontLabel: "فونت",
+    motionLabel: "انیمیشن‌های نرم",
+    responseModeLabel: "سبک پاسخ",
+    themeBlue: "آبی اقیانوسی",
+    themeLight: "روشن",
+    themePurple: "بنفش",
+    themeEmerald: "زمردی",
+    themeRose: "رز",
+    themeSunset: "غروب",
+    themeMono: "تک‌رنگ",
+    fontVazir: "وزیرمتن",
+    fontSystem: "سیستم",
+    fontTahoma: "Tahoma",
+    fontSerif: "سریف",
+    modeBalanced: "متعادل",
+    modeQuick: "کوتاه و سریع",
+    modeDetailed: "با جزئیات",
+    modeTutor: "آموزشی",
+    modeCreative: "خلاقانه",
+    apiKeyWarning: "اتصال پیش‌فرض بدون کلید است؛ اگر Pollinations در دسترس نباشد، درخواست به OVH AI فرستاده می‌شود. کلید اختیاری را در کد یا گیت‌هاب نگذار؛ اگر وارد کنی فقط در نشست مرورگر می‌ماند.",
     endpointLabel: "نشانی API سازگار با OpenAI",
     modelLabel: "شناسهٔ مدل",
     loadModels: "دریافت فهرست مدل‌ها",
     modelsLoaded: "فهرست مدل‌ها به‌روز شد.",
     modelsFailed: "فهرست مدل‌ها دریافت نشد؛ نشانی و پشتیبانی CORS سرویس را بررسی کن.",
+    modelsUnavailable: "فهرست این ارائه‌دهنده آماده نیست؛ شناسهٔ مدل openai-fast انتخاب شده است.",
     apiKeyLabel: "کلید API (برای مدل عمومی لازم نیست)",
     showKey: "نمایش",
     hideKey: "پنهان",
-    apiCostWarning: "درخواست پیش‌فرض بدون کلید است؛ دسترسی ناشناس، رایگان، سهمیه یا پایداری تضمین رسمی ندارد و سرویس ممکن است درخواست را رد یا محدود کند. پیام‌ها به بیرون می‌روند؛ اطلاعات حساس نفرست. کلید سایر ارائه‌دهندگان ممکن است هزینه داشته باشد.",
+    apiCostWarning: "Pollinations و مسیر جایگزین OVH بدون کلید درخواست می‌گیرند؛ ممکن است محدود یا قطع باشند و سهمیه/پایداری تضمین نیست. در خطا، متن درخواست ممکن است به ارائه‌دهندهٔ جایگزین هم برسد. اطلاعات حساس نفرست.",
     systemPromptLabel: "دستورالعمل دلخواه برای دستیار",
     systemPromptPlaceholder: "مثلاً: با فارسی روان و پاسخ‌های کوتاه جواب بده.",
     creativityLabel: "میزان خلاقیت",
@@ -94,7 +116,7 @@ const translations = {
     renamePrompt: "نام گفتگو را وارد کن:",
     confirmDelete: "این گفتگو حذف شود؟",
     confirmClearHistory: "همهٔ گفتگوها برای همیشه از این مرورگر حذف شوند؟",
-    confirmSendToApi: "متن گفتگو و محتوای فایل پیوست‌شده به سرویس بیرونی {provider} فرستاده می‌شود. رایگان‌بودن و همیشه‌در‌دسترس‌بودنش تضمین نیست. ادامه می‌دهی؟",
+    confirmSendToApi: "متن گفتگو و فایل پیوست‌شده به سرویس بیرونی {provider} فرستاده می‌شود.{fallbackNote} رایگان‌بودن و دسترسی دائمی تضمین نیست. ادامه می‌دهی؟",
     missingFields: "نشانی API و شناسهٔ مدل لازم هستند؛ برای این مدل عمومی کلید لازم نیست.",
     consentRequired: "ارسال پیام به سرویس خارجی نیازمند تأیید شماست.",
     invalidEndpoint: "نشانی API باید HTTPS باشد.",
@@ -114,6 +136,12 @@ const translations = {
     apiError: "سرویس خطا برگرداند",
     networkError: "اتصال برقرار نشد؛ اینترنت، نشانی API و CORS سرویس را بررسی کن.",
     responseUnavailable: "پاسخ متنی از مدل دریافت نشد.",
+    providerError401: "ارائه‌دهنده دسترسی را نپذیرفت. شاید کلید لازم باشد یا دسترسی عمومی محدود شده باشد.",
+    providerError402: "سهمیهٔ رایگان در دسترس نیست یا سرویس درخواست را رد کرد.",
+    providerError404: "شناسهٔ مدل یا نشانی API پیدا نشد.",
+    providerError429: "سرویس شلوغ است؛ کمی بعد دوباره تلاش کن.",
+    providerError5xx: "سرویس هوش مصنوعی موقتاً از دسترس خارج است.",
+    requestTimedOut: "پاسخ دیر شد؛ اتصال یا شلوغی سرویس را بررسی کن و دوباره بفرست.",
     stopped: "تولید پاسخ متوقف شد.",
     speechUnsupported: "ورودی گفتار در این مرورگر پشتیبانی نمی‌شود.",
     speechPrivacy: "قابلیت تشخیص گفتار مرورگر ممکن است صدا را برای پردازش به سرویس مرورگر بفرستد. فقط در صورت موافقت ادامه بده.",
@@ -158,7 +186,7 @@ const translations = {
     promptTranslateBody: "Persian and English, preserving tone",
     promptCodeTitle: "Coding companion",
     promptCodeBody: "Analyze, solve, and review code",
-    setupNotice: "The default is LLM7's public endpoint and needs no key; the service may not respond. Approval is requested before sending.",
+    setupNotice: "The default works without a key. If the public service is unavailable, you can set another endpoint. Messages are sent only after approval.",
     configureNow: "Advanced settings",
     composerPlaceholder: "Write a message, then use AI or local tools...",
     attachFile: "Attach file",
@@ -194,16 +222,38 @@ const translations = {
     footerNotice: "No MINAB account · public model, no key",
     connectionPrivacy: "Connection & privacy",
     settingsTitle: "Model settings",
-    apiKeyWarning: "The default connection targets LLM7's public endpoint and sends requests without a key; access may be restricted or unavailable. Never put your optional key in code or GitHub; if entered, it stays in this tab's browser session and is sent directly to the provider.",
+    appearanceTitle: "Appearance & experience",
+    themeLabel: "Color theme",
+    fontLabel: "Font",
+    motionLabel: "Smooth animations",
+    responseModeLabel: "Response style",
+    themeBlue: "Ocean blue",
+    themeLight: "Light",
+    themePurple: "Violet",
+    themeEmerald: "Emerald",
+    themeRose: "Rose",
+    themeSunset: "Sunset",
+    themeMono: "Monochrome",
+    fontVazir: "Vazirmatn",
+    fontSystem: "System",
+    fontTahoma: "Tahoma",
+    fontSerif: "Serif",
+    modeBalanced: "Balanced",
+    modeQuick: "Quick & concise",
+    modeDetailed: "Detailed",
+    modeTutor: "Tutor",
+    modeCreative: "Creative",
+    apiKeyWarning: "The default works without a key. If Pollinations is unavailable, the request may be sent to OVH AI. Never put an optional key in code or GitHub; it stays in this browser session.",
     endpointLabel: "OpenAI-compatible API URL",
     modelLabel: "Model ID",
     loadModels: "Load model list",
     modelsLoaded: "Model list updated.",
     modelsFailed: "Could not load models; check the URL and provider CORS support.",
+    modelsUnavailable: "This provider does not expose a model list; openai-fast is selected.",
     apiKeyLabel: "API key (not required for the public model)",
     showKey: "Show",
     hideKey: "Hide",
-    apiCostWarning: "Requests use no key by default; anonymous access, free use, quota, and availability are not officially guaranteed. The service may reject or limit requests. Messages go to an external service; do not send sensitive data. Other providers may charge for key-based use.",
+    apiCostWarning: "Pollinations and the OVH fallback accept requests without a key, but may be limited or unavailable and quota/availability are not guaranteed. On failure, your message may also be sent to the fallback provider. Do not send sensitive data.",
     systemPromptLabel: "Custom assistant instructions",
     systemPromptPlaceholder: "For example: Use clear, concise English.",
     creativityLabel: "Creativity",
@@ -222,7 +272,7 @@ const translations = {
     renamePrompt: "Enter a chat name:",
     confirmDelete: "Delete this chat?",
     confirmClearHistory: "Permanently delete all chats from this browser?",
-    confirmSendToApi: "Your chat text and attached file contents will be sent to the external service at {provider}. Free access and continued availability are not guaranteed. Continue?",
+    confirmSendToApi: "Your chat text and attached file contents will be sent to {provider}.{fallbackNote} Free access and continued availability are not guaranteed. Continue?",
     missingFields: "API URL and model ID are required; this public model does not need a key.",
     consentRequired: "Sending to the external service requires your approval.",
     invalidEndpoint: "The API URL must use HTTPS.",
@@ -242,6 +292,12 @@ const translations = {
     apiError: "The service returned an error",
     networkError: "Could not connect. Check internet, API URL, and provider CORS settings.",
     responseUnavailable: "The model returned no text.",
+    providerError401: "The provider denied access. It may require a key or have restricted public access.",
+    providerError402: "Free quota is unavailable or the service rejected the request.",
+    providerError404: "The model ID or API URL was not found.",
+    providerError429: "The service is busy; try again shortly.",
+    providerError5xx: "The AI service is temporarily unavailable.",
+    requestTimedOut: "The response timed out. Check your connection or try again later.",
     stopped: "Response generation stopped.",
     speechUnsupported: "Speech input is not supported in this browser.",
     speechPrivacy: "Browser speech recognition may send audio to the browser provider for processing. Continue only if you agree.",
@@ -274,15 +330,19 @@ let currentView = "chat";
 let pendingFileText = "";
 let pendingFileName = "";
 let abortController = null;
+let requestTimeoutId = null;
+let requestTimedOut = false;
 let toastTimer;
 
 const defaultPreferences = {
-  endpoint: "https://api.llm7.io/v1/chat/completions",
-  model: "gpt-oss:20b",
+  endpoint: "https://text.pollinations.ai/openai",
+  model: "openai-fast",
   systemPrompt: "",
   temperature: 0.7,
 };
 let preferences = loadPreferences();
+const defaultAppearance = { theme: "blue", font: "vazir", animations: true, responseMode: "balanced" };
+let appearance = loadAppearance();
 
 function text(key) {
   return translations[language][key] || translations.en[key] || key;
@@ -303,13 +363,23 @@ function loadPreferences() {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.preferences) || "{}");
     const loaded = { ...defaultPreferences, ...stored };
-    if (!loaded.model && new URL(loaded.endpoint).hostname === "gen.pollinations.ai") {
+    if (new URL(loaded.endpoint).hostname === "api.llm7.io") {
       loaded.endpoint = defaultPreferences.endpoint;
       loaded.model = defaultPreferences.model;
+      sessionStorage.removeItem(STORAGE_KEYS.apiKey);
+      sessionStorage.removeItem(STORAGE_KEYS.consent);
     }
     return loaded;
   } catch {
     return { ...defaultPreferences };
+  }
+}
+
+function loadAppearance() {
+  try {
+    return { ...defaultAppearance, ...JSON.parse(localStorage.getItem("minab.web.appearance") || "{}") };
+  } catch {
+    return { ...defaultAppearance };
   }
 }
 
@@ -394,7 +464,7 @@ function updateConnectionBadge() {
   const badge = $("#connection-badge");
   badge.classList.toggle("connected", configured);
   badge.querySelector("span:last-child").textContent = configured ? text("connected") : text("needsSetup");
-  $("#welcome-settings").hidden = configured;
+  $("#welcome-settings").hidden = false;
 }
 
 function showToast(message, kind = "") {
@@ -607,7 +677,7 @@ function currentApiKey() {
 
 function supportsAnonymousAccess(endpoint = preferences.endpoint) {
   try {
-    return new URL(endpoint).hostname === "api.llm7.io";
+    return ["text.pollinations.ai", "oai.endpoints.kepler.ai.cloud.ovh.net"].includes(new URL(endpoint).hostname);
   } catch {
     return false;
   }
@@ -634,7 +704,10 @@ function validateConfiguration(showMessage = true) {
     return false;
   }
   if (sessionStorage.getItem(STORAGE_KEYS.consent) !== endpoint) {
-    const confirmation = text("confirmSendToApi").replace("{provider}", url.hostname);
+    const fallbackNote = endpoint === defaultPreferences.endpoint
+      ? (language === "fa" ? " اگر پاسخ ندهد، درخواست به OVH AI هم می‌رود." : " If it fails, the request may also go to OVH AI.")
+      : "";
+    const confirmation = text("confirmSendToApi").replace("{provider}", url.hostname).replace("{fallbackNote}", fallbackNote);
     if (!showMessage || !window.confirm(confirmation)) return false;
     sessionStorage.setItem(STORAGE_KEYS.consent, endpoint);
     updateConnectionBadge();
@@ -651,7 +724,6 @@ function openSettings() {
   $("#temperature-value").textContent = Number(preferences.temperature).toFixed(1);
   $("#privacy-consent").checked = sessionStorage.getItem(STORAGE_KEYS.consent) === preferences.endpoint;
   $("#settings-modal").hidden = false;
-  window.setTimeout(() => $("#api-key").focus(), 0);
 }
 
 function closeSettings() {
@@ -699,6 +771,83 @@ function clearSettings() {
   showToast(text("connectionCleared"));
 }
 
+function applyAppearance() {
+  document.body.dataset.theme = appearance.theme;
+  document.body.dataset.font = appearance.font;
+  document.body.classList.toggle("light-theme", appearance.theme === "light");
+  document.body.classList.toggle("reduce-motion", !appearance.animations);
+  $("#theme-select").value = appearance.theme;
+  $("#font-select").value = appearance.font;
+  $("#motion-toggle").checked = appearance.animations;
+  $("#response-mode").value = appearance.responseMode;
+  localStorage.setItem("minab.web.appearance", JSON.stringify(appearance));
+  const themeColors = { blue: "#090c12", purple: "#100c18", emerald: "#08130f", rose: "#160c11", sunset: "#17100b", mono: "#0c0c0c", light: "#f5f7fb" };
+  document.querySelector('meta[name="theme-color"]').content = themeColors[appearance.theme] || themeColors.blue;
+}
+
+function cycleTheme() {
+  const themes = ["blue", "purple", "emerald", "rose", "sunset", "mono", "light"];
+  appearance.theme = themes[(themes.indexOf(appearance.theme) + 1) % themes.length];
+  applyAppearance();
+  showToast(text(`theme${appearance.theme[0].toUpperCase()}${appearance.theme.slice(1)}`));
+}
+
+function apiStatusMessage(status) {
+  const statusKeys = {
+    401: "providerError401",
+    402: "providerError402",
+    403: "providerError401",
+    404: "providerError404",
+    429: "providerError429",
+  };
+  const key = statusKeys[status] || (status >= 500 ? "providerError5xx" : "");
+  return key ? text(key) : text("apiError");
+}
+
+async function requestCompletion(payload, signal) {
+  const providers = [{ endpoint: preferences.endpoint, model: preferences.model }];
+  const shouldFallback = !currentApiKey() && preferences.endpoint === defaultPreferences.endpoint;
+  if (shouldFallback) {
+    providers.push({
+      endpoint: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+      model: "Meta-Llama-3_3-70B-Instruct",
+    });
+  }
+  const headers = { "Content-Type": "application/json" };
+  if (currentApiKey()) headers.Authorization = `Bearer ${currentApiKey()}`;
+  let lastError;
+
+  for (const [index, provider] of providers.entries()) {
+    try {
+      const response = await fetch(provider.endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ ...payload, model: provider.model }),
+        signal,
+      });
+      if (response.ok) return response;
+      const errorBody = await response.text();
+      let detail = "";
+      try {
+        const parsed = JSON.parse(errorBody);
+        detail = parsed.error?.message || parsed.message || "";
+      } catch {
+        detail = "";
+      }
+      lastError = new Error(`${apiStatusMessage(response.status)} (${response.status})${detail ? `: ${detail.slice(0, 160)}` : ""}`);
+      if (index === providers.length - 1) throw lastError;
+    } catch (error) {
+      if (signal.aborted) throw error;
+      lastError = error;
+      if (index === providers.length - 1) {
+        if (error instanceof TypeError) throw new Error(text("networkError"));
+        throw error;
+      }
+    }
+  }
+  throw lastError || new Error(text("apiFailed"));
+}
+
 async function sendMessage(contentOverride = null) {
   const input = $("#message-input");
   const content = (contentOverride ?? input.value).trim();
@@ -731,58 +880,66 @@ async function sendMessage(contentOverride = null) {
   renderChat();
   setGenerating(true);
   abortController = new AbortController();
+  requestTimedOut = false;
+  requestTimeoutId = window.setTimeout(() => {
+    requestTimedOut = true;
+    abortController?.abort();
+  }, 45000);
 
   const messages = [];
-  if (preferences.systemPrompt) messages.push({ role: "system", content: preferences.systemPrompt });
+  const modeInstructions = {
+    balanced: "Give a clear, useful answer with a natural level of detail.",
+    quick: "Answer briefly and directly. Prefer a few concise sentences.",
+    detailed: "Give a thorough, structured answer with practical details and examples when useful.",
+    tutor: "Teach step by step in accessible language. Define unfamiliar terms and use a simple example.",
+    creative: "Offer imaginative, varied ideas while staying relevant and clear.",
+  };
+  const systemInstructions = [preferences.systemPrompt, modeInstructions[appearance.responseMode] || modeInstructions.balanced]
+    .filter(Boolean)
+    .join("\n\n");
+  if (systemInstructions) messages.push({ role: "system", content: systemInstructions });
   messages.push(...chat.messages
     .filter((message) => !message.pending)
     .slice(-20)
     .map(({ role, content: messageContent }) => ({ role, content: messageContent })));
 
   try {
-    const headers = { "Content-Type": "application/json" };
-    if (currentApiKey()) headers.Authorization = `Bearer ${currentApiKey()}`;
-    const response = await fetch(preferences.endpoint, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        model: preferences.model,
-        messages,
-        temperature: preferences.temperature,
-        max_tokens: 1200,
-        stream: true,
-      }),
-      signal: abortController.signal,
-    });
+    const response = await requestCompletion({
+      messages,
+      temperature: preferences.temperature,
+      max_tokens: 1200,
+      stream: false,
+    }, abortController.signal);
     if (!response.ok) {
-      const errorBody = await response.text();
-      let detail = "";
-      try {
-        const parsed = JSON.parse(errorBody);
-        detail = parsed.error?.message || parsed.message || "";
-      } catch {
-        detail = errorBody.slice(0, 180);
-      }
-      throw new Error(`${text("apiError")} (${response.status})${detail ? `: ${detail}` : ""}`);
+      throw new Error(`${apiStatusMessage(response.status)} (${response.status})`);
     }
     if (response.headers.get("content-type")?.includes("text/event-stream")) {
       await consumeEventStream(response, assistantMessage, chat);
     } else {
       const result = await response.json();
-      assistantMessage.content = result.choices?.[0]?.message?.content || result.output_text || "";
+      const responseContent = result.choices?.[0]?.message?.content || result.output_text || "";
+      assistantMessage.content = Array.isArray(responseContent)
+        ? responseContent.map((part) => part.text || "").join("")
+        : String(responseContent);
     }
     if (!assistantMessage.content) throw new Error(text("responseUnavailable"));
     assistantMessage.pending = false;
   } catch (error) {
     assistantMessage.pending = false;
     if (error.name === "AbortError") {
-      if (!assistantMessage.content) assistantMessage.content = text("stopped");
+      if (requestTimedOut) {
+        assistantMessage.content = text("requestTimedOut");
+        assistantMessage.isError = true;
+        showToast(assistantMessage.content, "error");
+      } else if (!assistantMessage.content) assistantMessage.content = text("stopped");
     } else {
       assistantMessage.content = error instanceof TypeError ? text("networkError") : error.message || text("apiFailed");
       assistantMessage.isError = true;
       showToast(assistantMessage.content, "error");
     }
   } finally {
+    window.clearTimeout(requestTimeoutId);
+    requestTimeoutId = null;
     abortController = null;
     setGenerating(false);
     saveChat(chat);
@@ -1100,6 +1257,10 @@ async function loadModels() {
   try {
     const url = new URL(endpoint);
     if (url.protocol !== "https:") throw new Error("https required");
+    if (url.hostname === "text.pollinations.ai") {
+      showToast(text("modelsUnavailable"));
+      return;
+    }
     url.pathname = url.pathname.replace(/\/chat\/completions\/?$/, "/models");
     if (!url.pathname.endsWith("/models")) url.pathname = `${url.pathname.replace(/\/$/, "")}/models`;
     url.search = "";
@@ -1153,6 +1314,22 @@ function bindEvents() {
   $("#save-settings").addEventListener("click", saveSettings);
   $("#clear-settings").addEventListener("click", clearSettings);
   $("#load-models").addEventListener("click", loadModels);
+  $("#theme-select").addEventListener("change", (event) => {
+    appearance.theme = event.target.value;
+    applyAppearance();
+  });
+  $("#font-select").addEventListener("change", (event) => {
+    appearance.font = event.target.value;
+    applyAppearance();
+  });
+  $("#motion-toggle").addEventListener("change", (event) => {
+    appearance.animations = event.target.checked;
+    applyAppearance();
+  });
+  $("#response-mode").addEventListener("change", (event) => {
+    appearance.responseMode = event.target.value;
+    localStorage.setItem("minab.web.appearance", JSON.stringify(appearance));
+  });
   $("#api-endpoint").addEventListener("input", () => {
     if ($("#api-endpoint").value.trim() !== preferences.endpoint) $("#privacy-consent").checked = false;
   });
@@ -1171,8 +1348,7 @@ function bindEvents() {
     applyLanguage();
   });
   $("#theme-toggle").addEventListener("click", () => {
-    document.body.classList.toggle("light-theme");
-    localStorage.setItem("minab.web.theme", document.body.classList.contains("light-theme") ? "light" : "dark");
+    cycleTheme();
   });
   $("#mobile-menu").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
   $("#message-input").addEventListener("input", (event) => {
@@ -1217,8 +1393,7 @@ function bindEvents() {
 }
 
 function start() {
-  const savedTheme = localStorage.getItem("minab.web.theme");
-  if (savedTheme === "light") document.body.classList.add("light-theme");
+  applyAppearance();
   if (!chats.some((chat) => chat.id === activeChatId)) activeChatId = chats[0]?.id || null;
   if (!activeChatId && chats.length) activeChatId = chats[0].id;
   if (activeChatId) persistActiveChat();
