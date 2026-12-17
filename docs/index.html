@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="MINAB BOT — هوش مصنوعی پیشرفته و آفلاین. پیش‌نمایش پروژهٔ متن‌باز اندروید.">
+  <title>MINAB BOT — هوش مصنوعی پیشرفته و آفلاین</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-fa="رفتن به محتوای اصلی" data-en="Skip to content">رفتن به محتوای اصلی</a>
+  <header class="site-header">
+    <a class="brand" href="#overview" aria-label="MINAB BOT">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">MINAB<span> BOT</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview" data-fa="معرفی" data-en="Overview">معرفی</a>
+      <a href="#features" data-fa="قابلیت‌ها" data-en="Features">قابلیت‌ها</a>
+      <a href="#architecture" data-fa="معماری" data-en="Architecture">معماری</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language-toggle" id="language-toggle" type="button" data-fa="English" data-en="فارسی" aria-label="Switch language">English</button>
+      <a class="github-link" href="https://github.com/temtyn543-ctrl/MINAB-BOT" target="_blank" rel="noreferrer">
+        <span data-fa="مخزن گیت‌هاب" data-en="GitHub repository">مخزن گیت‌هاب</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-width" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span><span data-fa="پروژهٔ متن‌باز · در حال توسعه" data-en="Open source · In development">پروژهٔ متن‌باز · در حال توسعه</span></p>
+        <h1 data-fa="هوش مصنوعی،<br>در <span>دستگاه خودت</span>." data-en="AI, running<br>on <span>your device</span>.">هوش مصنوعی،<br>در <span>دستگاه خودت</span>.</h1>
+        <p class="hero-description" data-fa="MINAB BOT یک پروژهٔ اندرویدی برای ساخت ابزارهای هوش مصنوعی محلی و آفلاین است. این صفحه معرفی پروژه است؛ قابلیت‌های هوش مصنوعی هنوز پیاده‌سازی نشده‌اند." data-en="MINAB BOT is an Android project for building local, offline AI tools. This is a project preview; AI features have not been implemented yet.">MINAB BOT یک پروژهٔ اندرویدی برای ساخت ابزارهای هوش مصنوعی محلی و آفلاین است. این صفحه معرفی پروژه است؛ قابلیت‌های هوش مصنوعی هنوز پیاده‌سازی نشده‌اند.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#features"><span data-fa="دیدن وضعیت قابلیت‌ها" data-en="Explore feature status">دیدن وضعیت قابلیت‌ها</span><span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="https://github.com/temtyn543-ctrl/MINAB-BOT" target="_blank" rel="noreferrer"><span data-fa="مشاهدهٔ سورس" data-en="View source">مشاهدهٔ سورس</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note" data-fa="بدون حساب کاربری · بدون API ابری · مدل‌ها هنوز ارائه نشده‌اند" data-en="No account · No cloud API · Models are not available yet">بدون حساب کاربری · بدون API ابری · مدل‌ها هنوز ارائه نشده‌اند</p>
+      </div>
+      <div class="hero-visual" aria-label="MINAB BOT development status">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="status-card">
+          <div class="status-card-top">
+            <span class="mini-mark">M</span>
+            <span class="status-pill"><span class="status-dot"></span><span data-fa="نسخهٔ توسعه" data-en="Development build">نسخهٔ توسعه</span></span>
+          </div>
+          <p class="card-kicker" data-fa="وضعیت فعلی" data-en="CURRENT STATUS">وضعیت فعلی</p>
+          <h2 data-fa="زیرساخت اولیه" data-en="Project foundation">زیرساخت اولیه</h2>
+          <div class="status-row"><span data-fa="موتور هوش مصنوعی" data-en="AI engine">موتور هوش مصنوعی</span><strong data-fa="نصب نشده" data-en="Not installed">نصب نشده</strong></div>
+          <div class="status-row"><span data-fa="مدل محلی" data-en="Local model">مدل محلی</span><strong data-fa="انتخاب نشده" data-en="Not selected">انتخاب نشده</strong></div>
+          <div class="status-meter"><span></span></div>
+          <p class="card-footnote" data-fa="هیچ پردازش یا دانلودی در این صفحه انجام نمی‌شود." data-en="This page does not run inference or download models.">هیچ پردازش یا دانلودی در این صفحه انجام نمی‌شود.</p>
+        </div>
+        <span class="visual-caption">LOCAL-FIRST <span>·</span> ANDROID</span>
+      </div>
+    </section>
+
+    <section class="principles page-width" aria-label="Project principles">
+      <article><span class="principle-number">01</span><h2 data-fa="محلی از ابتدا" data-en="Local by design">محلی از ابتدا</h2><p data-fa="هدف پروژه اجرای پردازش روی دستگاه است؛ نه ارسال فایل و مکالمه به سرور." data-en="The project aims to process on-device, not send files or chats to a server.">هدف پروژه اجرای پردازش روی دستگاه است؛ نه ارسال فایل و مکالمه به سرور.</p></article>
+      <article><span class="principle-number">02</span><h2 data-fa="وضعیت شفاف" data-en="Honest status">وضعیت شفاف</h2><p data-fa="قابلیت‌های آماده‌نشده روشن و مشخص با برچسب «به‌زودی» نمایش داده می‌شوند." data-en="Unimplemented features are clearly marked as coming soon.">قابلیت‌های آماده‌نشده روشن و مشخص با برچسب «به‌زودی» نمایش داده می‌شوند.</p></article>
+      <article><span class="principle-number">03</span><h2 data-fa="متن‌باز" data-en="Open source">متن‌باز</h2><p data-fa="کد و مستندات پروژه را در مخزن گیت‌هاب ببین و دنبال کن." data-en="Browse and follow the source and documentation on GitHub.">کد و مستندات پروژه را در مخزن گیت‌هاب ببین و دنبال کن.</p></article>
+    </section>
+
+    <section class="features-section page-width" id="features">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span data-fa="نقشهٔ راه" data-en="ROADMAP">نقشهٔ راه</span></p><h2 data-fa="یک پلتفرم، چند آزمایشگاه." data-en="One platform. Many labs.">یک پلتفرم، چند آزمایشگاه.</h2></div>
+        <p data-fa="این‌ها چشم‌انداز قابلیت‌ها هستند، نه قابلیت‌های فعال نسخهٔ فعلی." data-en="These are planned features, not active capabilities in the current build.">این‌ها چشم‌انداز قابلیت‌ها هستند، نه قابلیت‌های فعال نسخهٔ فعلی.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-index">01</span><div class="feature-icon">AI</div><h3>MINAB AI</h3><p data-fa="دستیار متنی محلی برای گفتگو و تولید محتوا." data-en="An on-device text assistant for conversations and writing.">دستیار متنی محلی برای گفتگو و تولید محتوا.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
+        <article class="feature-card"><span class="feature-index">02</span><div class="feature-icon">FILE</div><h3>MINAB FILE</h3><p data-fa="تحلیل اسناد و داده‌ها، با پردازش محلی." data-en="Document and data analysis with local processing.">تحلیل اسناد و داده‌ها، با پردازش محلی.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
+        <article class="feature-card"><span class="feature-index">03</span><div class="feature-icon">VIS</div><h3>MINAB VISION</h3><p data-fa="ابزارهای تحلیل و تولید تصویر روی دستگاه." data-en="On-device image analysis and generation tools.">ابزارهای تحلیل و تولید تصویر روی دستگاه.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
+        <article class="feature-card"><span class="feature-index">04</span><div class="feature-icon">LAB</div><h3>MINAB MILITARY</h3><p data-fa="پژوهش تاریخی و فناوری دفاعی در سطح کلان." data-en="Historical and high-level defense technology research.">پژوهش تاریخی و فناوری دفاعی در سطح کلان.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
+        <article class="feature-card"><span class="feature-index">05</span><div class="feature-icon">CHAT</div><h3>MINAB RANDOM</h3><p data-fa="شخصیت‌های هوش مصنوعی و گفتگوی محلی." data-en="AI characters and nearby peer-to-peer chat.">شخصیت‌های هوش مصنوعی و گفتگوی محلی.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
+        <article class="feature-card"><span class="feature-index">06</span><div class="feature-icon">MOTION</div><h3>MINAB MOTION</h3><p data-fa="ابزارهای تدوین ویدئو روی دستگاه." data-en="On-device video editing tools.">ابزارهای تدوین ویدئو روی دستگاه.</p><span class="coming-soon" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></article>
+      </div>
+    </section>
+
+    <section class="architecture page-width" id="architecture">
+      <div class="architecture-copy">
+        <p class="eyebrow"><span data-fa="فناوری" data-en="TECHNOLOGY">فناوری</span></p>
+        <h2 data-fa="ساخته‌شده برای اندروید. آمادهٔ توسعه." data-en="Native Android. Built to evolve.">ساخته‌شده برای اندروید. آمادهٔ توسعه.</h2>
+        <p data-fa="اپلیکیشن اصلی با Kotlin و Jetpack Compose ساخته می‌شود. این وب‌سایت فقط صفحهٔ معرفی است و جای اپلیکیشن را نمی‌گیرد." data-en="The main app is built with Kotlin and Jetpack Compose. This website is a project page, not a replacement for the app.">اپلیکیشن اصلی با Kotlin و Jetpack Compose ساخته می‌شود. این وب‌سایت فقط صفحهٔ معرفی است و جای اپلیکیشن را نمی‌گیرد.</p>
+        <div class="tech-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Android 8+</span><span>GGUF · planned</span><span>llama.cpp · planned</span></div>
+      </div>
+      <aside class="privacy-card">
+        <span class="privacy-symbol" aria-hidden="true">⌁</span>
+        <h3 data-fa="حریم خصوصی، پیش‌فرض" data-en="Privacy first">حریم خصوصی، پیش‌فرض</h3>
+        <p data-fa="این پیش‌نمایش وب به سرویس بیرونی وصل نیست. قابلیت‌های برنامهٔ اندروید نیز تا زمان پیاده‌سازی و آزمون فعال معرفی نمی‌شوند." data-en="This web preview does not connect to external services. Android capabilities will not be presented as active until implemented and tested.">این پیش‌نمایش وب به سرویس بیرونی وصل نیست. قابلیت‌های برنامهٔ اندروید نیز تا زمان پیاده‌سازی و آزمون فعال معرفی نمی‌شوند.</p>
+        <a href="https://github.com/temtyn543-ctrl/MINAB-BOT" target="_blank" rel="noreferrer"><span data-fa="مطالعهٔ معماری پروژه" data-en="Read the project architecture">مطالعهٔ معماری پروژه</span><span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer page-width">
+    <a class="brand" href="#overview" aria-label="MINAB BOT"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">MINAB<span> BOT</span></span></a>
+    <p data-fa="ساخته شده توسط کامیونیتی برنامه‌نویسی شهید مصطفی علیخانی" data-en="Built by the Shahid Mostafa Alikhani Programming Community">ساخته شده توسط کامیونیتی برنامه‌نویسی شهید مصطفی علیخانی</p>
+    <span>© MINAB BOT</span>
+  </footer>
+</body>
+</html>
