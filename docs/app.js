@@ -17,7 +17,7 @@ const translations = {
     localStorageLabel: "ذخیره‌سازی محلی مرورگر",
     settingsLabel: "تنظیمات اتصال و حریم خصوصی",
     settingsLabelShort: "تنظیمات",
-    needsSetup: "نیازمند تنظیم اتصال",
+    needsSetup: "آماده پس از تأیید",
     connected: "آمادهٔ ارسال",
     workspaceReady: "فضای کاری آماده است",
     welcomeTitle: "امروز چه چیزی<br><em>بسازیم؟</em>",
@@ -30,13 +30,13 @@ const translations = {
     promptTranslateBody: "فارسی و انگلیسی، با حفظ لحن",
     promptCodeTitle: "همراه برنامه‌نویسی",
     promptCodeBody: "تحلیل، راه‌حل و بازبینی کد",
-    setupNotice: "برای پاسخ هوش مصنوعی، اتصال API را در تنظیمات وارد کن. ابزارهای محلی بدون API کار می‌کنند.",
-    configureNow: "تنظیم اتصال",
+    setupNotice: "اتصال پیش‌فرض به endpoint عمومی LLM7 است و کلید نمی‌خواهد؛ ممکن است سرویس پاسخ‌گو نباشد. پیش از ارسال اول، رضایت می‌گیریم.",
+    configureNow: "تنظیمات پیشرفته",
     composerPlaceholder: "پیامت را بنویس؛ با AI یا ابزارهای محلی ادامه بده...",
     attachFile: "افزودن فایل",
     voiceInput: "گفتار",
     send: "ارسال",
-    composerDisclaimer: "پیام فقط پس از تنظیم و تأیید شما به سرویس انتخاب‌شده ارسال می‌شود.",
+    composerDisclaimer: "ارسال به مدل آنلاین فقط پس از تأیید شما انجام می‌شود.",
     localSuite: "بدون API · روی همین دستگاه",
     toolsTitle: "جعبه‌ابزار محلی",
     toolsIntro: "این ابزارها در مرورگر اجرا می‌شوند؛ چیزی به سرور ارسال نمی‌شود.",
@@ -63,19 +63,19 @@ const translations = {
     historyIntro: "گفتگوها روی همین دستگاه می‌مانند. پاک‌کردن داده‌های مرورگر آن‌ها را حذف می‌کند.",
     historyEmpty: "هنوز گفتگویی ذخیره نشده است.",
     buildLabel: "نسخهٔ آزمایشی وب",
-    footerNotice: "بدون حساب MINAB · نیازمند کلید ارائه‌دهنده",
+    footerNotice: "بدون حساب MINAB · مدل عمومی بدون کلید",
     connectionPrivacy: "اتصال و حریم خصوصی",
     settingsTitle: "تنظیمات مدل",
-    apiKeyWarning: "این سایت عمومی است. کلید خودت را در کد یا گیت‌هاب نگذار. کلید واردشده فقط تا بسته‌شدن این زبانه در حافظهٔ نشست نگهداری می‌شود و مستقیم به سرویس مدل فرستاده می‌شود.",
+    apiKeyWarning: "اتصال پیش‌فرض به endpoint عمومی LLM7 است و درخواست را بدون کلید می‌فرستد؛ دسترسی ممکن است محدود یا قطع باشد. کلید اختیاریِ خودت را در کد یا گیت‌هاب نگذار؛ اگر وارد کنی فقط در نشست مرورگر می‌ماند و مستقیم به ارائه‌دهنده فرستاده می‌شود.",
     endpointLabel: "نشانی API سازگار با OpenAI",
     modelLabel: "شناسهٔ مدل",
     loadModels: "دریافت فهرست مدل‌ها",
     modelsLoaded: "فهرست مدل‌ها به‌روز شد.",
-    modelsFailed: "فهرست مدل‌ها دریافت نشد؛ نشانی، کلید و CORS را بررسی کن.",
-    apiKeyLabel: "کلید API شخصی",
+    modelsFailed: "فهرست مدل‌ها دریافت نشد؛ نشانی و پشتیبانی CORS سرویس را بررسی کن.",
+    apiKeyLabel: "کلید API (برای مدل عمومی لازم نیست)",
     showKey: "نمایش",
     hideKey: "پنهان",
-    apiCostWarning: "سرویس Pollinations جدید نیازمند کلید است و ممکن است براساس مدل/حساب هزینه داشته باشد؛ «رایگان و نامحدود» تضمین نمی‌شود. قیمت و شرایط را در سرویس انتخابی بررسی کن.",
+    apiCostWarning: "درخواست پیش‌فرض بدون کلید است؛ دسترسی ناشناس، رایگان، سهمیه یا پایداری تضمین رسمی ندارد و سرویس ممکن است درخواست را رد یا محدود کند. پیام‌ها به بیرون می‌روند؛ اطلاعات حساس نفرست. کلید سایر ارائه‌دهندگان ممکن است هزینه داشته باشد.",
     systemPromptLabel: "دستورالعمل دلخواه برای دستیار",
     systemPromptPlaceholder: "مثلاً: با فارسی روان و پاسخ‌های کوتاه جواب بده.",
     creativityLabel: "میزان خلاقیت",
@@ -94,11 +94,11 @@ const translations = {
     renamePrompt: "نام گفتگو را وارد کن:",
     confirmDelete: "این گفتگو حذف شود؟",
     confirmClearHistory: "همهٔ گفتگوها برای همیشه از این مرورگر حذف شوند؟",
-    confirmSendToApi: "برای استفاده از API، تنظیمات را کامل کن و ارسال متن به سرویس خارجی را تأیید کن.",
-    missingFields: "نشانی API، مدل و کلید لازم هستند.",
-    consentRequired: "ابتدا ارسال پیام به API خارجی را در تنظیمات تأیید کن.",
+    confirmSendToApi: "متن گفتگو و محتوای فایل پیوست‌شده به سرویس بیرونی {provider} فرستاده می‌شود. رایگان‌بودن و همیشه‌در‌دسترس‌بودنش تضمین نیست. ادامه می‌دهی؟",
+    missingFields: "نشانی API و شناسهٔ مدل لازم هستند؛ برای این مدل عمومی کلید لازم نیست.",
+    consentRequired: "ارسال پیام به سرویس خارجی نیازمند تأیید شماست.",
     invalidEndpoint: "نشانی API باید HTTPS باشد.",
-    connectionSaved: "تنظیمات ذخیره شد؛ کلید فقط در این نشست می‌ماند.",
+    connectionSaved: "تنظیمات ذخیره شد؛ کلید اختیاری فقط در این نشست می‌ماند.",
     connectionCleared: "کلید نشست پاک شد.",
     chatCreated: "گفتگوی تازه ساخته شد.",
     chatDeleted: "گفتگو حذف شد.",
@@ -145,7 +145,7 @@ const translations = {
     localStorageLabel: "Stored in this browser",
     settingsLabel: "Connection & privacy settings",
     settingsLabelShort: "Settings",
-    needsSetup: "Connection required",
+    needsSetup: "Ready after approval",
     connected: "Ready to send",
     workspaceReady: "Workspace ready",
     welcomeTitle: "What shall we<br><em>create today?</em>",
@@ -158,13 +158,13 @@ const translations = {
     promptTranslateBody: "Persian and English, preserving tone",
     promptCodeTitle: "Coding companion",
     promptCodeBody: "Analyze, solve, and review code",
-    setupNotice: "Set up an API connection for AI answers. Local tools work without an API.",
-    configureNow: "Configure API",
+    setupNotice: "The default is LLM7's public endpoint and needs no key; the service may not respond. Approval is requested before sending.",
+    configureNow: "Advanced settings",
     composerPlaceholder: "Write a message, then use AI or local tools...",
     attachFile: "Attach file",
     voiceInput: "Voice",
     send: "Send",
-    composerDisclaimer: "Messages are sent only after you configure and approve the selected service.",
+    composerDisclaimer: "Messages go to the online model only after you approve.",
     localSuite: "No API · runs on this device",
     toolsTitle: "Local toolkit",
     toolsIntro: "These tools run in your browser; no data is sent to a server.",
@@ -191,19 +191,19 @@ const translations = {
     historyIntro: "Chats stay on this device. Clearing browser data will remove them.",
     historyEmpty: "No chats saved yet.",
     buildLabel: "Web preview",
-    footerNotice: "No MINAB account · provider API key required",
+    footerNotice: "No MINAB account · public model, no key",
     connectionPrivacy: "Connection & privacy",
     settingsTitle: "Model settings",
-    apiKeyWarning: "This is a public website. Never put your key in code or GitHub. The key is kept in this tab's session memory and sent directly to your model provider.",
+    apiKeyWarning: "The default connection targets LLM7's public endpoint and sends requests without a key; access may be restricted or unavailable. Never put your optional key in code or GitHub; if entered, it stays in this tab's browser session and is sent directly to the provider.",
     endpointLabel: "OpenAI-compatible API URL",
     modelLabel: "Model ID",
     loadModels: "Load model list",
     modelsLoaded: "Model list updated.",
-    modelsFailed: "Could not load models; check URL, key, and CORS.",
-    apiKeyLabel: "Your API key",
+    modelsFailed: "Could not load models; check the URL and provider CORS support.",
+    apiKeyLabel: "API key (not required for the public model)",
     showKey: "Show",
     hideKey: "Hide",
-    apiCostWarning: "The current Pollinations service requires a key and may charge based on your model/account. Free, unlimited use is not guaranteed. Check the provider's pricing and terms.",
+    apiCostWarning: "Requests use no key by default; anonymous access, free use, quota, and availability are not officially guaranteed. The service may reject or limit requests. Messages go to an external service; do not send sensitive data. Other providers may charge for key-based use.",
     systemPromptLabel: "Custom assistant instructions",
     systemPromptPlaceholder: "For example: Use clear, concise English.",
     creativityLabel: "Creativity",
@@ -222,11 +222,11 @@ const translations = {
     renamePrompt: "Enter a chat name:",
     confirmDelete: "Delete this chat?",
     confirmClearHistory: "Permanently delete all chats from this browser?",
-    confirmSendToApi: "To use the API, configure settings and approve sending text to an external service.",
-    missingFields: "API URL, model, and key are required.",
-    consentRequired: "First approve sending messages to the external API in settings.",
+    confirmSendToApi: "Your chat text and attached file contents will be sent to the external service at {provider}. Free access and continued availability are not guaranteed. Continue?",
+    missingFields: "API URL and model ID are required; this public model does not need a key.",
+    consentRequired: "Sending to the external service requires your approval.",
     invalidEndpoint: "The API URL must use HTTPS.",
-    connectionSaved: "Settings saved; the key stays in this session only.",
+    connectionSaved: "Settings saved; an optional key stays in this session only.",
     connectionCleared: "The session key was cleared.",
     chatCreated: "New chat created.",
     chatDeleted: "Chat deleted.",
@@ -277,8 +277,8 @@ let abortController = null;
 let toastTimer;
 
 const defaultPreferences = {
-  endpoint: "https://gen.pollinations.ai/v1/chat/completions",
-  model: "",
+  endpoint: "https://api.llm7.io/v1/chat/completions",
+  model: "gpt-oss:20b",
   systemPrompt: "",
   temperature: 0.7,
 };
@@ -301,7 +301,13 @@ function loadChats() {
 
 function loadPreferences() {
   try {
-    return { ...defaultPreferences, ...JSON.parse(localStorage.getItem(STORAGE_KEYS.preferences) || "{}") };
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.preferences) || "{}");
+    const loaded = { ...defaultPreferences, ...stored };
+    if (!loaded.model && new URL(loaded.endpoint).hostname === "gen.pollinations.ai") {
+      loaded.endpoint = defaultPreferences.endpoint;
+      loaded.model = defaultPreferences.model;
+    }
+    return loaded;
   } catch {
     return { ...defaultPreferences };
   }
@@ -381,9 +387,9 @@ function applyLanguage() {
 
 function updateConnectionBadge() {
   const configured = Boolean(
-    sessionStorage.getItem(STORAGE_KEYS.apiKey) &&
+    (currentApiKey() || supportsAnonymousAccess()) &&
     preferences.model &&
-    sessionStorage.getItem(STORAGE_KEYS.consent) === "yes",
+    sessionStorage.getItem(STORAGE_KEYS.consent) === preferences.endpoint,
   );
   const badge = $("#connection-badge");
   badge.classList.toggle("connected", configured);
@@ -599,6 +605,14 @@ function currentApiKey() {
   return sessionStorage.getItem(STORAGE_KEYS.apiKey) || "";
 }
 
+function supportsAnonymousAccess(endpoint = preferences.endpoint) {
+  try {
+    return new URL(endpoint).hostname === "api.llm7.io";
+  } catch {
+    return false;
+  }
+}
+
 function validateConfiguration(showMessage = true) {
   const endpoint = preferences.endpoint.trim();
   let url;
@@ -612,19 +626,18 @@ function validateConfiguration(showMessage = true) {
     if (showMessage) showToast(text("invalidEndpoint"), "error");
     return false;
   }
-  if (!preferences.model.trim() || !currentApiKey()) {
+  if (!preferences.model.trim() || (!currentApiKey() && !supportsAnonymousAccess(endpoint))) {
     if (showMessage) {
       openSettings();
       showToast(text("missingFields"), "error");
     }
     return false;
   }
-  if (sessionStorage.getItem(STORAGE_KEYS.consent) !== "yes") {
-    if (showMessage) {
-      openSettings();
-      showToast(text("consentRequired"), "error");
-    }
-    return false;
+  if (sessionStorage.getItem(STORAGE_KEYS.consent) !== endpoint) {
+    const confirmation = text("confirmSendToApi").replace("{provider}", url.hostname);
+    if (!showMessage || !window.confirm(confirmation)) return false;
+    sessionStorage.setItem(STORAGE_KEYS.consent, endpoint);
+    updateConnectionBadge();
   }
   return true;
 }
@@ -636,7 +649,7 @@ function openSettings() {
   $("#system-prompt").value = preferences.systemPrompt;
   $("#temperature").value = String(preferences.temperature);
   $("#temperature-value").textContent = Number(preferences.temperature).toFixed(1);
-  $("#privacy-consent").checked = sessionStorage.getItem(STORAGE_KEYS.consent) === "yes";
+  $("#privacy-consent").checked = sessionStorage.getItem(STORAGE_KEYS.consent) === preferences.endpoint;
   $("#settings-modal").hidden = false;
   window.setTimeout(() => $("#api-key").focus(), 0);
 }
@@ -669,7 +682,7 @@ function saveSettings() {
   localStorage.setItem(STORAGE_KEYS.preferences, JSON.stringify(preferences));
   if (key) sessionStorage.setItem(STORAGE_KEYS.apiKey, key);
   else sessionStorage.removeItem(STORAGE_KEYS.apiKey);
-  if ($("#privacy-consent").checked) sessionStorage.setItem(STORAGE_KEYS.consent, "yes");
+  if ($("#privacy-consent").checked) sessionStorage.setItem(STORAGE_KEYS.consent, preferences.endpoint);
   else sessionStorage.removeItem(STORAGE_KEYS.consent);
   updateConnectionBadge();
   closeSettings();
@@ -727,12 +740,11 @@ async function sendMessage(contentOverride = null) {
     .map(({ role, content: messageContent }) => ({ role, content: messageContent })));
 
   try {
+    const headers = { "Content-Type": "application/json" };
+    if (currentApiKey()) headers.Authorization = `Bearer ${currentApiKey()}`;
     const response = await fetch(preferences.endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${currentApiKey()}`,
-      },
+      headers,
       body: JSON.stringify({
         model: preferences.model,
         messages,
@@ -1074,13 +1086,13 @@ function initializeSettings() {
   $("#system-prompt").value = preferences.systemPrompt;
   $("#temperature").value = String(preferences.temperature);
   $("#temperature-value").textContent = Number(preferences.temperature).toFixed(1);
-  $("#privacy-consent").checked = sessionStorage.getItem(STORAGE_KEYS.consent) === "yes";
+  $("#privacy-consent").checked = sessionStorage.getItem(STORAGE_KEYS.consent) === preferences.endpoint;
 }
 
 async function loadModels() {
   const key = $("#api-key").value.trim();
   const endpoint = $("#api-endpoint").value.trim();
-  if (!key || !endpoint) {
+  if (!endpoint || (!key && !supportsAnonymousAccess(endpoint))) {
     showToast(text("missingFields"), "error");
     return;
   }
@@ -1099,9 +1111,9 @@ async function loadModels() {
   const button = $("#load-models");
   button.disabled = true;
   try {
-    const response = await fetch(modelsUrl, {
-      headers: { Authorization: `Bearer ${key}` },
-    });
+    const headers = {};
+    if (key) headers.Authorization = `Bearer ${key}`;
+    const response = await fetch(modelsUrl, { headers });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const result = await response.json();
     const models = Array.isArray(result) ? result : result.data || result.models;
@@ -1141,6 +1153,9 @@ function bindEvents() {
   $("#save-settings").addEventListener("click", saveSettings);
   $("#clear-settings").addEventListener("click", clearSettings);
   $("#load-models").addEventListener("click", loadModels);
+  $("#api-endpoint").addEventListener("input", () => {
+    if ($("#api-endpoint").value.trim() !== preferences.endpoint) $("#privacy-consent").checked = false;
+  });
   $("#temperature").addEventListener("input", (event) => {
     $("#temperature-value").textContent = Number(event.target.value).toFixed(1);
   });

@@ -47,7 +47,7 @@
         <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="بازکردن منو">☰</button>
         <div class="topbar-context"><span class="context-dot"></span><span id="current-section" data-i18n="navAssistant">دستیار هوشمند</span></div>
         <div class="topbar-actions">
-          <span class="connection-badge" id="connection-badge"><span class="connection-dot"></span><span data-i18n="needsSetup">نیازمند تنظیم اتصال</span></span>
+          <span class="connection-badge" id="connection-badge"><span class="connection-dot"></span><span data-i18n="needsSetup">آماده پس از تأیید</span></span>
           <button class="icon-button" id="theme-toggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
           <button class="icon-button language-button" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
           <button class="settings-top-button" id="open-settings-top" type="button"><span>⚙</span><span data-i18n="settingsLabelShort">تنظیمات</span></button>
@@ -67,7 +67,7 @@
               <button type="button" class="prompt-card" data-prompt-fa="این متن را به فارسی روان ترجمه کن و اصطلاح‌های تخصصی را حفظ کن:" data-prompt-en="Translate this text into fluent English while preserving technical terms:"><span class="prompt-icon prompt-green">文</span><span><strong data-i18n="promptTranslateTitle">ترجمهٔ روان</strong><small data-i18n="promptTranslateBody">فارسی و انگلیسی، با حفظ لحن</small></span><b>↗</b></button>
               <button type="button" class="prompt-card" data-prompt-fa="به‌عنوان یک برنامه‌نویس باتجربه کمکم کن. مسئله را تحلیل کن و پاسخ را همراه با کد و توضیح ارائه بده:" data-prompt-en="Act as an experienced software developer. Analyze the problem and provide a solution with code and explanation:"><span class="prompt-icon prompt-orange">&lt;/&gt;</span><span><strong data-i18n="promptCodeTitle">همراه برنامه‌نویسی</strong><small data-i18n="promptCodeBody">تحلیل، راه‌حل و بازبینی کد</small></span><b>↗</b></button>
             </div>
-            <div class="welcome-note"><span>ⓘ</span><span data-i18n="setupNotice">برای پاسخ هوش مصنوعی، اتصال API را در تنظیمات وارد کن. ابزارهای محلی بدون API کار می‌کنند.</span><button type="button" id="welcome-settings" data-i18n="configureNow">تنظیم اتصال</button></div>
+            <div class="welcome-note"><span>ⓘ</span><span data-i18n="setupNotice">گفت‌وگو با مدل آنلاین بدون کلید شروع می‌شود؛ پیش از اولین ارسال، یک‌بار تأیید لازم است. ابزارهای محلی هم بدون اینترنت کار می‌کنند.</span><button type="button" id="welcome-settings" data-i18n="configureNow">تنظیمات پیشرفته</button></div>
           </div>
           <div class="message-list" id="message-list" aria-live="polite"></div>
         </div>
@@ -85,7 +85,7 @@
               <div class="composer-right"><span class="char-count" id="char-count">0 / 16000</span><button class="send-button" id="send-button" type="button" aria-label="ارسال پیام"><span data-i18n="send">ارسال</span><b>↑</b></button></div>
             </div>
           </div>
-          <p class="composer-disclaimer"><span data-i18n="composerDisclaimer">پیام فقط پس از تنظیم و تأیید شما به سرویس انتخاب‌شده ارسال می‌شود.</span><kbd>Ctrl ↵</kbd></p>
+          <p class="composer-disclaimer"><span data-i18n="composerDisclaimer">ارسال به مدل آنلاین فقط پس از تأیید شما انجام می‌شود.</span><kbd>Ctrl ↵</kbd></p>
         </div>
       </section>
 
@@ -105,7 +105,7 @@
         <div class="history-empty" id="history-empty" hidden><span>◷</span><p data-i18n="historyEmpty">هنوز گفتگویی ذخیره نشده است.</p><button class="small-button" id="history-new-chat" type="button" data-i18n="newChat">گفت‌وگوی جدید</button></div>
       </section>
 
-      <footer class="app-footer"><span>MINAB BOT <i>•</i> <span data-i18n="buildLabel">نسخهٔ آزمایشی وب</span></span><span data-i18n="footerNotice">بدون حساب کاربری · API با کلید شخصی</span></footer>
+      <footer class="app-footer"><span>MINAB BOT <i>•</i> <span data-i18n="buildLabel">نسخهٔ آزمایشی وب</span></span><span data-i18n="footerNotice">بدون حساب MINAB · مدل عمومی بدون کلید</span></footer>
     </main>
   </div>
 
@@ -113,15 +113,15 @@
     <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <div class="modal-heading"><div><span class="heading-kicker" data-i18n="connectionPrivacy">اتصال و حریم خصوصی</span><h2 id="settings-title" data-i18n="settingsTitle">تنظیمات مدل</h2></div><button class="icon-button modal-close" type="button" id="close-settings" aria-label="بستن">×</button></div>
       <div class="modal-scroll">
-        <div class="settings-alert"><span>!</span><p data-i18n="apiKeyWarning">این سایت عمومی است. کلید خودت را در کد یا گیت‌هاب نگذار. کلید واردشده فقط تا بسته‌شدن این زبانه در حافظهٔ نشست نگهداری می‌شود و مستقیم به سرویس مدل فرستاده می‌شود.</p></div>
+        <div class="settings-alert"><span>!</span><p data-i18n="apiKeyWarning">برای شروع، مدل عمومی LLM7 بدون کلید استفاده می‌شود. کلید اختیاریِ خودت را هرگز در کد یا گیت‌هاب نگذار؛ اگر وارد کنی فقط تا بسته‌شدن زبانه در نشست مرورگر می‌ماند و مستقیم به ارائه‌دهنده فرستاده می‌شود.</p></div>
         <label class="field-label" for="api-endpoint" data-i18n="endpointLabel">نشانی API سازگار با OpenAI</label>
-        <input class="settings-input" id="api-endpoint" type="url" autocomplete="url" value="https://gen.pollinations.ai/v1/chat/completions" dir="ltr">
+        <input class="settings-input" id="api-endpoint" type="url" autocomplete="url" value="https://api.llm7.io/v1/chat/completions" dir="ltr">
         <div class="model-field-heading"><label class="field-label" for="api-model" data-i18n="modelLabel">شناسهٔ مدل</label><button class="small-button secondary" id="load-models" type="button" data-i18n="loadModels">دریافت فهرست مدل‌ها</button></div>
-        <input class="settings-input" id="api-model" type="text" autocomplete="off" placeholder="مثلاً openai/gpt-5-nano" dir="ltr" list="available-models">
+        <input class="settings-input" id="api-model" type="text" autocomplete="off" value="gpt-oss:20b" placeholder="مثلاً gpt-oss:20b" dir="ltr" list="available-models">
         <datalist id="available-models"></datalist>
-        <label class="field-label" for="api-key" data-i18n="apiKeyLabel">کلید API شخصی</label>
-        <div class="key-field"><input class="settings-input" id="api-key" type="password" autocomplete="new-password" placeholder="sk-… / sk_…" dir="ltr"><button type="button" id="toggle-key" data-i18n="showKey">نمایش</button></div>
-        <p class="field-help" data-i18n="apiCostWarning">سرویس Pollinations جدید نیازمند کلید است و ممکن است براساس مدل/حساب هزینه داشته باشد؛ «رایگان و نامحدود» تضمین نمی‌شود. قیمت و شرایط را در سرویس انتخابی بررسی کن.</p>
+        <label class="field-label" for="api-key" data-i18n="apiKeyLabel">کلید API (برای مدل عمومی لازم نیست)</label>
+        <div class="key-field"><input class="settings-input" id="api-key" type="password" autocomplete="new-password" placeholder="اختیاری · کلید شخصی خودت" dir="ltr"><button type="button" id="toggle-key" data-i18n="showKey">نمایش</button></div>
+        <p class="field-help" data-i18n="apiCostWarning">اتصال عمومی LLM7 فعلاً بدون کلید پاسخ می‌دهد، اما دسترسی رایگان، سهمیه و پایداری آن تضمین رسمی ندارد و ممکن است محدود یا قطع شود. پیام‌ها به سرویس بیرونی می‌روند؛ اطلاعات حساس نفرست. کلید سایر ارائه‌دهندگان ممکن است هزینه داشته باشد.</p>
         <label class="field-label" for="system-prompt" data-i18n="systemPromptLabel">دستورالعمل دلخواه برای دستیار</label>
         <textarea class="settings-input system-prompt-input" id="system-prompt" data-i18n-placeholder="systemPromptPlaceholder" placeholder="مثلاً: با فارسی روان و پاسخ‌های کوتاه جواب بده."></textarea>
         <div class="range-row"><label class="field-label" for="temperature" data-i18n="creativityLabel">میزان خلاقیت</label><span id="temperature-value">0.7</span></div>
