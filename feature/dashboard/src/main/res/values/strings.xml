@@ -1,0 +1,32 @@
+<resources>
+    <string name="brand_tagline">Advanced Offline Artificial Intelligence</string>
+    <string name="developer_credit">Built by the Shahid Mostafa Alikhani Programming Community</string>
+    <string name="dashboard_title">Your private AI workspace</string>
+    <string name="dashboard_subtitle">On-device AI, with no account or cloud API.</string>
+    <string name="engine_label">AI engine</string>
+    <string name="engine_not_installed">Not installed</string>
+    <string name="model_label">Selected model</string>
+    <string name="model_none">No model selected</string>
+    <string name="labs_title">Workspaces</string>
+    <string name="coming_soon">Coming Soon</string>
+    <string name="available">Available</string>
+    <string name="home">Home</string>
+    <string name="models">Models</string>
+    <string name="settings">Settings</string>
+    <string name="coming_title">%1$s is coming soon</string>
+    <string name="coming_description">This feature is not implemented yet. It will remain unavailable until local processing, storage, and privacy behavior are ready.</string>
+    <string name="back_to_home">Back to home</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_description">Settings and model controls will be added with their working features. No models are downloaded automatically.</string>
+    <string name="notice_title">Development build</string>
+    <string name="notice_body">This is the project foundation. AI inference and the listed labs are not active yet.</string>
+    <string name="lab_ai_description">Private on-device conversations</string>
+    <string name="lab_file_description">Document and data analysis</string>
+    <string name="lab_vision_description">Image analysis and generation</string>
+    <string name="lab_military_description">Historical and defense-technology research</string>
+    <string name="lab_random_description">Local chat and AI characters</string>
+    <string name="lab_motion_description">Video editing tools</string>
+    <string name="lab_library_description">Files and project library</string>
+    <string name="lab_history_description">Local activity history</string>
+    <string name="lab_models_description">On-device model management</string>
+</resources>

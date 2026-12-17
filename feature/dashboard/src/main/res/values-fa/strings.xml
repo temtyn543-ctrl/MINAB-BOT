@@ -1,0 +1,32 @@
+<resources>
+    <string name="brand_tagline">هوش مصنوعی پیشرفته و آفلاین</string>
+    <string name="developer_credit">ساخته شده توسط کامیونیتی برنامه‌نویسی شهید مصطفی علیخانی</string>
+    <string name="dashboard_title">فضای کاری هوش مصنوعی خصوصی شما</string>
+    <string name="dashboard_subtitle">هوش مصنوعی روی دستگاه، بدون حساب کاربری یا API ابری.</string>
+    <string name="engine_label">موتور هوش مصنوعی</string>
+    <string name="engine_not_installed">نصب نشده</string>
+    <string name="model_label">مدل انتخاب‌شده</string>
+    <string name="model_none">مدلی انتخاب نشده</string>
+    <string name="labs_title">آزمایشگاه‌ها</string>
+    <string name="coming_soon">به‌زودی</string>
+    <string name="available">آماده</string>
+    <string name="home">خانه</string>
+    <string name="models">مدل‌ها</string>
+    <string name="settings">تنظیمات</string>
+    <string name="coming_title">%1$s؛ به‌زودی</string>
+    <string name="coming_description">این قابلیت هنوز پیاده‌سازی نشده است. تا آماده‌شدن پردازش محلی، ذخیره‌سازی و رفتارهای حریم خصوصی، غیرفعال می‌ماند.</string>
+    <string name="back_to_home">بازگشت به خانه</string>
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_description">تنظیمات و کنترل مدل‌ها هم‌زمان با آماده‌شدن قابلیت‌های عملی اضافه می‌شوند. هیچ مدلی خودکار دانلود نمی‌شود.</string>
+    <string name="notice_title">نسخه در حال توسعه</string>
+    <string name="notice_body">این نسخه، زیرساخت اولیه پروژه است. استنتاج هوش مصنوعی و آزمایشگاه‌های فهرست‌شده هنوز فعال نیستند.</string>
+    <string name="lab_ai_description">گفت‌وگوی هوشمند محلی</string>
+    <string name="lab_file_description">تحلیل اسناد و داده</string>
+    <string name="lab_vision_description">تحلیل و تولید تصویر</string>
+    <string name="lab_military_description">پژوهش تاریخی و فناوری دفاعی</string>
+    <string name="lab_random_description">گفت‌وگوی محلی و شخصیت‌های هوش مصنوعی</string>
+    <string name="lab_motion_description">ابزارهای تدوین ویدئو</string>
+    <string name="lab_library_description">کتابخانه فایل‌ها و پروژه‌ها</string>
+    <string name="lab_history_description">تاریخچه فعالیت‌ها</string>
+    <string name="lab_models_description">مدیریت مدل‌های روی دستگاه</string>
+</resources>
